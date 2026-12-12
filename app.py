@@ -1,4 +1,9 @@
-from flask import Flask\n\napp = Flask(__name__)\n\nPAGE = r'''\n<!DOCTYPE html>
+from flask import Flask
+
+app = Flask(__name__)
+
+PAGE = r'''
+<!DOCTYPE html>
 <html lang="fr"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LUV — une petite surprise ♡</title>
@@ -39,4 +44,13 @@ function openLetter(){document.getElementById('letter').style.display='block';do
 function heart(){document.getElementById('heartmsg').textContent='Un cœur tout doux pour toi : 💗💗💗';}
 function mood(icon){const words={'🥺':'Tu mérites plein de douceur et de gentillesse. ♡','🌷':'Que ta journée soit aussi jolie qu’un petit bouquet. 🌷','✨':'N’oublie pas : tu apportes ta petite magie. ✨'};document.getElementById('moodreply').textContent=words[icon];}
 function petals(){const area=document.getElementById('petals');const symbols=['💗','♡','🌸','✨','💕'];for(let i=0;i<24;i++){const el=document.createElement('span');el.className='petal';el.textContent=symbols[Math.floor(Math.random()*symbols.length)];el.style.left=Math.random()*100+'%';el.style.fontSize=(14+Math.random()*18)+'px';el.style.animationDuration=(3+Math.random()*3)+'s';area.appendChild(el);setTimeout(()=>el.remove(),6500);}}
-</script></body></html>\n'''\n\n@app.route('/')\ndef home():\n    return PAGE\n\nif __name__ == '__main__':\n    app.run(host='127.0.0.1', port=5000, debug=True)\n
+</script></body></html>
+'''
+
+@app.route('/')
+
+def home():
+    return PAGE
+
+if __name__ == '__main__':
+    app.run(host='127.0.0.1', port=5000, debug=True)
